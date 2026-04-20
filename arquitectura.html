@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArquiPrecio Colombia — Guía de Costos 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gold: #B8954A;
+    --gold-light: #D4B072;
+    --gold-pale: #F5EDD8;
+    --ink: #1A1A18;
+    --ink-2: #2E2E2A;
+    --stone: #7A7870;
+    --cream: #F8F5EE;
+    --white: #FDFCFA;
+    --border: rgba(26,26,24,0.12);
+    --border-gold: rgba(184,149,74,0.35);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--cream); color: var(--ink); line-height: 1.6; overflow-x: hidden; }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: var(--white);
+    padding: 0;
+    position: sticky; top: 0; z-index: 100;
+    border-bottom: 1px solid rgba(184,149,74,0.4);
+  }
+  .header-inner { max-width: 1200px; margin: auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { font-family: var(--serif); font-size: 1.25rem; font-weight: 500; letter-spacing: 0.04em; color: var(--gold-light); }
+  .logo span { color: rgba(255,255,255,0.5); font-weight: 300; }
+  nav { display: flex; gap: 0; }
+  nav a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.8rem; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 1.2rem; height: 60px; display: flex; align-items: center; border-left: 1px solid rgba(255,255,255,0.06); transition: color 0.2s; }
+  nav a:hover { color: var(--gold-light); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink-2);
+    color: var(--white);
+    padding: 7rem 2rem 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: 
+      linear-gradient(rgba(26,26,24,0.88), rgba(26,26,24,0.92)),
+      repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(184,149,74,0.07) 80px),
+      repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(184,149,74,0.07) 80px);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 900px; margin: auto; position: relative; }
+  .hero-tag { font-family: var(--sans); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+  .hero-tag::before { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); }
+  h1.hero-title { font-family: var(--serif); font-size: clamp(2.8rem, 6vw, 5.5rem); font-weight: 300; line-height: 1.05; letter-spacing: -0.01em; margin-bottom: 1.5rem; }
+  h1.hero-title em { font-style: italic; color: var(--gold-light); }
+  .hero-sub { font-size: 1.05rem; color: rgba(255,255,255,0.55); max-width: 560px; line-height: 1.75; margin-bottom: 3rem; font-weight: 300; }
+  .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid rgba(184,149,74,0.25); padding-top: 2.5rem; max-width: 640px; }
+  .hero-stat { padding: 0 2rem 0 0; }
+  .hero-stat:first-child { padding-left: 0; }
+  .stat-num { font-family: var(--serif); font-size: 2.2rem; font-weight: 500; color: var(--gold-light); line-height: 1; margin-bottom: 0.3rem; }
+  .stat-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4); font-weight: 400; }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 2rem; }
+  .section-inner { max-width: 1200px; margin: auto; }
+  .section-header { margin-bottom: 3.5rem; }
+  .section-tag { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 500; display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.8rem; }
+  .section-tag::before { content: ''; display: block; width: 20px; height: 1px; background: var(--gold); }
+  h2 { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 400; line-height: 1.2; color: var(--ink); }
+  h2 em { font-style: italic; color: var(--stone); }
+  .section-desc { color: var(--stone); font-size: 0.95rem; margin-top: 0.75rem; max-width: 520px; line-height: 1.75; }
+
+  /* ── PRICE CARDS ── */
+  .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .price-card { background: var(--white); padding: 2.5rem 2rem; position: relative; transition: background 0.2s; }
+  .price-card:hover { background: #FFFEF9; }
+  .price-card.featured { background: var(--ink); color: var(--white); }
+  .price-card.featured:hover { background: var(--ink-2); }
+  .card-badge { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; color: var(--gold); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.5rem; }
+  .price-card.featured .card-badge { color: var(--gold-light); }
+  .card-badge::before { content: ''; display: block; width: 14px; height: 1px; background: currentColor; }
+  .card-type { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; margin-bottom: 0.25rem; line-height: 1.2; }
+  .price-card.featured .card-type { color: var(--white); }
+  .card-desc { font-size: 0.8rem; color: var(--stone); margin-bottom: 2rem; line-height: 1.6; }
+  .price-card.featured .card-desc { color: rgba(255,255,255,0.45); }
+  .price-main { font-family: var(--serif); font-size: 2.5rem; font-weight: 600; line-height: 1; color: var(--ink); margin-bottom: 0.15rem; }
+  .price-card.featured .price-main { color: var(--gold-light); }
+  .price-unit { font-size: 0.75rem; color: var(--stone); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2rem; }
+  .price-card.featured .price-unit { color: rgba(255,255,255,0.4); }
+  .price-range { font-size: 0.82rem; color: var(--stone); font-weight: 400; margin-bottom: 2rem; }
+  .price-card.featured .price-range { color: rgba(255,255,255,0.5); }
+  .price-features { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .price-features li { font-size: 0.82rem; display: flex; align-items: flex-start; gap: 0.6rem; color: var(--ink); line-height: 1.5; }
+  .price-card.featured .price-features li { color: rgba(255,255,255,0.7); }
+  .price-features li::before { content: '→'; color: var(--gold); flex-shrink: 0; font-size: 0.75rem; margin-top: 0.1rem; }
+  .price-card.featured .price-features li::before { color: var(--gold-light); }
+
+  /* ── CAPÍTULOS DE OBRA ── */
+  .chapters-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .chapter-row { background: var(--white); display: grid; grid-template-columns: 3rem 1fr auto; align-items: center; gap: 1rem; padding: 1.25rem 1.5rem; transition: background 0.15s; }
+  .chapter-row:hover { background: var(--gold-pale); }
+  .chapter-num { font-family: var(--serif); font-size: 0.85rem; color: var(--gold); font-weight: 500; text-align: center; }
+  .chapter-name { font-size: 0.88rem; font-weight: 400; color: var(--ink); }
+  .chapter-unit { font-size: 0.78rem; color: var(--stone); }
+  .chapter-price { font-family: var(--serif); font-size: 1rem; font-weight: 500; color: var(--ink); text-align: right; white-space: nowrap; }
+
+  /* ── MANO DE OBRA ── */
+  .labor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-bottom: 1rem; }
+  .labor-card { background: var(--white); padding: 1.5rem; }
+  .labor-role { font-family: var(--serif); font-size: 1.05rem; font-weight: 500; margin-bottom: 0.2rem; }
+  .labor-tag { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .labor-salary { font-family: var(--serif); font-size: 1.6rem; font-weight: 500; color: var(--ink); line-height: 1; }
+  .labor-period { font-size: 0.75rem; color: var(--stone); text-transform: uppercase; letter-spacing: 0.08em; }
+  .labor-factor { font-size: 0.78rem; color: var(--stone); margin-top: 0.75rem; line-height: 1.5; }
+
+  /* ── AIU ── */
+  .aiu-section { background: var(--ink); padding: 5rem 2rem; }
+  .aiu-inner { max-width: 1200px; margin: auto; }
+  .aiu-section h2 { color: var(--white); }
+  .aiu-section h2 em { color: var(--gold-light); }
+  .aiu-section .section-desc { color: rgba(255,255,255,0.45); }
+  .aiu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; margin-top: 3.5rem; }
+  .aiu-breakdown { display: flex; flex-direction: column; gap: 0; border: 1px solid rgba(184,149,74,0.2); }
+  .aiu-item { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 1rem; padding: 1.25rem 1.5rem; border-bottom: 1px solid rgba(184,149,74,0.1); }
+  .aiu-item:last-child { border-bottom: none; background: rgba(184,149,74,0.08); }
+  .aiu-label { font-size: 0.88rem; color: rgba(255,255,255,0.7); }
+  .aiu-pct { font-family: var(--serif); font-size: 1.2rem; font-weight: 500; color: var(--gold-light); }
+  .aiu-note { font-size: 0.72rem; color: rgba(255,255,255,0.3); text-align: right; }
+  .aiu-item.total .aiu-label { color: var(--white); font-weight: 500; }
+  .aiu-item.total .aiu-pct { color: var(--gold-light); font-size: 1.5rem; }
+  .formula-box { border: 1px solid rgba(184,149,74,0.25); padding: 2rem; }
+  .formula-title { font-family: var(--serif); font-size: 0.85rem; font-weight: 400; color: var(--gold); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.5rem; }
+  .formula-eq { font-family: var(--serif); font-size: 1.5rem; color: var(--white); font-weight: 400; margin-bottom: 1.5rem; line-height: 1.5; }
+  .formula-eq span { color: var(--gold-light); }
+  .formula-vars { display: flex; flex-direction: column; gap: 0.6rem; }
+  .formula-var { font-size: 0.78rem; color: rgba(255,255,255,0.45); display: flex; gap: 0.5rem; }
+  .formula-var strong { color: var(--gold-light); font-weight: 400; min-width: 60px; }
+
+  /* ── HONORARIOS ── */
+  .honorarios-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-bottom: 1rem; }
+  .hon-card { background: var(--white); padding: 1.75rem 1.5rem; }
+  .hon-phase { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 0.5rem; }
+  .hon-name { font-family: var(--serif); font-size: 1.05rem; font-weight: 500; color: var(--ink); margin-bottom: 0.6rem; line-height: 1.3; }
+  .hon-pct { font-family: var(--serif); font-size: 2rem; font-weight: 600; color: var(--ink); line-height: 1; margin-bottom: 0.2rem; }
+  .hon-basis { font-size: 0.75rem; color: var(--stone); margin-bottom: 1rem; line-height: 1.5; }
+  .hon-note { font-size: 0.75rem; color: var(--stone); line-height: 1.6; border-top: 1px solid var(--border); padding-top: 0.75rem; }
+
+  /* ── CALCULATOR ── */
+  .calc-section { background: var(--white); }
+  .calc-card { border: 1px solid var(--border); background: var(--white); max-width: 900px; }
+  .calc-header { background: var(--gold-pale); padding: 1.5rem 2rem; border-bottom: 1px solid var(--border-gold); display: flex; align-items: center; justify-content: space-between; }
+  .calc-title { font-family: var(--serif); font-size: 1.25rem; font-weight: 500; color: var(--ink); }
+  .calc-subtitle { font-size: 0.75rem; color: var(--stone); margin-top: 0.15rem; }
+  .calc-body { padding: 2rem; }
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+  .calc-field { display: flex; flex-direction: column; gap: 0.5rem; }
+  .calc-label { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--stone); font-weight: 500; }
+  .calc-input, .calc-select {
+    height: 42px; padding: 0 1rem; border: 1px solid var(--border); background: var(--cream);
+    font-family: var(--sans); font-size: 0.9rem; color: var(--ink);
+    outline: none; transition: border-color 0.2s; appearance: none; width: 100%;
+  }
+  .calc-input:focus, .calc-select:focus { border-color: var(--gold); background: var(--white); }
+  .calc-results { background: var(--ink); padding: 2rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background-color: rgba(184,149,74,0.2); }
+  .result-item { background: var(--ink); padding: 1.25rem 1.5rem; }
+  .result-label { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 0.4rem; }
+  .result-value { font-family: var(--serif); font-size: 1.4rem; font-weight: 500; color: var(--gold-light); line-height: 1; }
+  .result-value.total { font-size: 1.7rem; color: var(--gold-light); }
+  .calc-btn { width: 100%; height: 48px; background: var(--gold); color: var(--white); border: none; font-family: var(--sans); font-size: 0.82rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: background 0.2s; margin-top: 1.5rem; }
+  .calc-btn:hover { background: #A07A38; }
+
+  /* ── REFERENCE SYSTEMS ── */
+  .refs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .ref-card { background: var(--white); padding: 2rem 1.75rem; }
+  .ref-icon { font-size: 1.4rem; margin-bottom: 1rem; }
+  .ref-name { font-family: var(--serif); font-size: 1.2rem; font-weight: 500; margin-bottom: 0.35rem; }
+  .ref-org { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .ref-desc { font-size: 0.82rem; color: var(--stone); line-height: 1.7; margin-bottom: 1.25rem; }
+  .ref-uses { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+  .ref-uses li { font-size: 0.78rem; color: var(--stone); display: flex; gap: 0.5rem; }
+  .ref-uses li::before { content: '—'; color: var(--gold); flex-shrink: 0; }
+
+  /* ── INDICES TABLE ── */
+  .indices-table { width: 100%; border-collapse: collapse; border: 1px solid var(--border); }
+  .indices-table th { background: var(--ink); color: var(--white); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 400; padding: 1rem 1.25rem; text-align: left; }
+  .indices-table th:not(:first-child) { text-align: right; }
+  .indices-table td { padding: 1rem 1.25rem; font-size: 0.85rem; border-bottom: 1px solid var(--border); background: var(--white); vertical-align: middle; }
+  .indices-table td:not(:first-child) { text-align: right; font-family: var(--serif); font-size: 0.92rem; }
+  .indices-table tr:hover td { background: var(--gold-pale); }
+  .indices-table .up { color: #2D6A4F; }
+  .indices-table .cat { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); display: block; margin-top: 0.15rem; }
+
+  /* ── FOOTER ── */
+  footer { background: var(--ink-2); color: rgba(255,255,255,0.35); padding: 3rem 2rem; font-size: 0.78rem; line-height: 1.7; }
+  .footer-inner { max-width: 1200px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  footer .logo { font-size: 1.1rem; margin-bottom: 0.5rem; display: block; }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* ── DIVIDERS ── */
+  .gold-line { height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); max-width: 1200px; margin: 0 auto; }
+
+  @media (max-width: 860px) {
+    .price-grid { grid-template-columns: 1fr; }
+    .chapters-grid { grid-template-columns: 1fr; }
+    .labor-grid { grid-template-columns: 1fr 1fr; }
+    .honorarios-grid { grid-template-columns: 1fr 1fr; }
+    .refs-grid { grid-template-columns: 1fr; }
+    .aiu-grid { grid-template-columns: 1fr; }
+    .calc-row { grid-template-columns: 1fr; }
+    .calc-results { grid-template-columns: 1fr 1fr; }
+    nav { display: none; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .labor-grid { grid-template-columns: 1fr; }
+    .honorarios-grid { grid-template-columns: 1fr; }
+    .calc-results { grid-template-columns: 1fr; }
+    .hero-stats { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">Arqui<span>Precio</span></div>
+    <nav>
+      <a href="#precios">Precios m²</a>
+      <a href="#capitulos">Capítulos de Obra</a>
+      <a href="#aiu">AIU</a>
+      <a href="#honorarios">Honorarios</a>
+      <a href="#calculadora">Calculadora</a>
+      <a href="#referencias">Referencias</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Colombia · 2026 · Actualizado</div>
+    <h1 class="hero-title">Guía completa de<br><em>precios y costos</em><br>en arquitectura</h1>
+    <p class="hero-sub">Valores de referencia actualizados para construcción, diseño y supervisión de obras en Colombia. Basado en datos del DANE, ICOCED, Gobernación de Cundinamarca y salario mínimo 2026.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="stat-num">$1.75M</div>
+        <div class="stat-label">Salario mínimo 2026</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num">+23%</div>
+        <div class="stat-label">Incremento mano de obra</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num">25–35%</div>
+        <div class="stat-label">Rango típico AIU</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRECIOS POR M² -->
+<section id="precios" style="background: var(--cream);">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">Costo por metro cuadrado</div>
+      <h2>Precios de construcción<br><em>según estrato y acabados</em></h2>
+      <p class="section-desc">Valores promedio nacionales 2026 incluyendo materiales, mano de obra, equipos y AIU. No incluyen lote ni licencias.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card">
+        <div class="card-badge">Nivel básico</div>
+        <div class="card-type">Construcción Económica</div>
+        <div class="card-desc">Autoconstrucción, VIS, acabados sencillos. Estructura convencional en mampostería.</div>
+        <div class="price-main">$1.800.000</div>
+        <div class="price-unit">COP / m² construido</div>
+        <div class="price-range">Rango: $1.600.000 – $2.200.000</div>
+        <ul class="price-features">
+          <li>Pañetes y pisos en cerámica básica</li>
+          <li>Cubierta en teja de zinc o fibrocemento</li>
+          <li>Ventanería en aluminio económico</li>
+          <li>Sin muebles fijos de cocina y baño</li>
+          <li>Instalaciones básicas sin automatización</li>
+        </ul>
+      </div>
+      <div class="price-card featured">
+        <div class="card-badge">★ Nivel medio</div>
+        <div class="card-type">Construcción Estándar</div>
+        <div class="card-desc">Vivienda unifamiliar y multifamiliar. Acabados de calidad media-alta. El más demandado del mercado.</div>
+        <div class="price-main">$2.800.000</div>
+        <div class="price-unit">COP / m² construido</div>
+        <div class="price-range">Rango: $2.400.000 – $3.500.000</div>
+        <ul class="price-features">
+          <li>Pañetes y pisos en porcelana o mármol</li>
+          <li>Cubierta en teja termoacústica</li>
+          <li>Ventanería en aluminio o PVC</li>
+          <li>Muebles fijos de cocina incluidos</li>
+          <li>Instalaciones con puntos de red y CCTV</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <div class="card-badge">Nivel premium</div>
+        <div class="card-type">Construcción de Lujo</div>
+        <div class="card-desc">Proyectos singulares, materiales importados, alta personalización y acabados de primera calidad.</div>
+        <div class="price-main">$4.500.000</div>
+        <div class="price-unit">COP / m² construido</div>
+        <div class="price-range">Rango: $4.000.000 – $6.000.000+</div>
+        <ul class="price-features">
+          <li>Revestimientos en mármol, madera noble</li>
+          <li>Cubierta verde o losa plana transitable</li>
+          <li>Ventanería importada con cristal doble</li>
+          <li>Domótica y sistema de automatización</li>
+          <li>Cocina con electrodomésticos integrados</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- CAPÍTULOS DE OBRA -->
+<section id="capitulos" style="background: var(--cream);">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">Precios unitarios de referencia</div>
+      <h2>Capítulos de obra<br><em>y costos por ítem</em></h2>
+      <p class="section-desc">Precios de referencia por capítulo (suministro, instalación y transporte incluidos). Basado en listas ICCU 2025 y Gobernación de Cundinamarca.</p>
+    </div>
+    <div class="chapters-grid">
+      <div class="chapter-row">
+        <div class="chapter-num">01</div>
+        <div>
+          <div class="chapter-name">Excavación manual en material común</div>
+          <div class="chapter-unit">M³</div>
+        </div>
+        <div class="chapter-price">$42.000 – $55.000</div>
+      </div>
+      <div class="chapter-row">
+        <div class="chapter-num">02</div>
+        <div>
+          <div class="chapter-name">Concreto ciclópeo de limpieza</div>
+          <div class="chapter-unit">M³</div>
+        </div>
+        <div class="chapter-price">$380.000 – $420.000</div>
+      </div>
+      <div class="chapter-row">
+        <div class="chapter-num">03</div>
+        <div>
+          <div class="chapter-name">Zapata en concreto f'c=21 MPa</div>
+          <div class="chapter-unit">M³</div>
+        </div>
+        <div class="chapter-price">$520.000 – $620.000</div>
+      </div>
+      <div class="chapter-row">
+        <div class="chapter-num">04</div>
+        <div>
+          <div class="chapter-name">Columna en concreto 0.25×0.25 m</div>
+          <div class="chapter-unit">ML</div>
+        </div>
+        <div class="chapter-price">$145.000 – $175.000</div>
+      </div>
+      <div class="chapter-row">
+        <div class="chapter-num">05</div>
+        <div>
+          <div class="chapter-name">Viga de amarre h=0.30 m</div>
+          <div class="chapter-unit">ML</div>
+        </div>
+        <div class="chapter-price">$120.000 – $148.000</div>
+      </div>
+      <div class="chapter-row">
+        <div class="chapter-num">06</div>
+        <div>
+          <div class="chapter-name">Muro en bloque No. 4 (doble faz)</div>
+          <div class="chapter-unit">M²</div>
+        </div>
+        <div class="chapter-price">$68.000 – $85.000</div>
+      </div>
+      <div class="chapter-row">
+        <div class="chapter-num">07</div>
+        <div>
+          <div class="chapter-name">Muro en ladrillo tolete recocido 0.12 m</div>
+          <div class="chapter-unit">M²</div>
+        </div>
+        <div class="chapter-price">$85.000 – $105.000</div>
+      </div>
+      <div class="chapter-row">
+        <div class="chapter-num">08</div>
+        <div>
+          <div class="chapter-name">Losa de entrepiso e=12 cm</div>
+          <div class="chapter-unit">M²</div>
+        </div>
+        <div class="chapter-price">$195.000 – $240.000</div>
+      </div>
+      <div class="chapter-row">
+        <div class="chapter-num">09</div>
+        <div>
+          <div class="chapter-name">Pañete interior mortero 1:4</div>
+          <div class="chapter-unit">M²</div>
+        </div>
+        <div class="chapter-price">$28.000 – $38.000</div>
+      </div>
+      <div class="chapter-row">
+        <div class="chapter-num">10</div>
+        <div>
+          <div class="chapter-name">Piso en cerámica nacional (suministro+inst.)</div>
+          <div class="chapter-unit">M²</div>
+        </div>
+        <div class="chapter-price">$65.000 – $95.000</div>
+      </div>
+      <div class="chapter-row">
+        <div class="chapter-num">11</div>
+        <div>
+          <div class="chapter-name">Pintura vinilo (2 manos, incluye filos)</div>
+          <div class="chapter-unit">M²</div>
+        </div>
+        <div class="chapter-price">$18.000 – $28.000</div>
+      </div>
+      <div class="chapter-row">
+        <div class="chapter-num">12</div>
+        <div>
+          <div class="chapter-name">Acero de refuerzo fy=420 MPa</div>
+          <div class="chapter-unit">KG</div>
+        </div>
+        <div class="chapter-price">$5.800 – $7.200</div>
+      </div>
+      <div class="chapter-row">
+        <div class="chapter-num">13</div>
+        <div>
+          <div class="chapter-name">Red hidráulica PVC (punto completo)</div>
+          <div class="chapter-unit">UN</div>
+        </div>
+        <div class="chapter-price">$280.000 – $360.000</div>
+      </div>
+      <div class="chapter-row">
+        <div class="chapter-num">14</div>
+        <div>
+          <div class="chapter-name">Punto eléctrico completo (incluye tubería)</div>
+          <div class="chapter-unit">UN</div>
+        </div>
+        <div class="chapter-price">$180.000 – $240.000</div>
+      </div>
+      <div class="chapter-row">
+        <div class="chapter-num">15</div>
+        <div>
+          <div class="chapter-name">Cubierta teja perfil tipo zinc cal. 30</div>
+          <div class="chapter-unit">M²</div>
+        </div>
+        <div class="chapter-price">$95.000 – $130.000</div>
+      </div>
+      <div class="chapter-row">
+        <div class="chapter-num">16</div>
+        <div>
+          <div class="chapter-name">Retiro de sobrantes a 5 km (con cargue)</div>
+          <div class="chapter-unit">M³</div>
+        </div>
+        <div class="chapter-price">$12.000 – $18.000</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MANO DE OBRA -->
+<section style="background: var(--white); padding: 4rem 2rem;">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">Recurso humano 2026</div>
+      <h2>Mano de obra<br><em>y salarios de referencia</em></h2>
+      <p class="section-desc">Con el salario mínimo 2026 en $1.750.905 COP, los costos de mano de obra aumentaron ~23% respecto a 2024. Los valores incluyen prestaciones sociales.</p>
+    </div>
+    <div class="labor-grid">
+      <div class="labor-card">
+        <div class="labor-role">Maestro de Obra</div>
+        <div class="labor-tag">Residente de campo</div>
+        <div class="labor-salary">$3.200.000</div>
+        <div class="labor-period">Mensual base</div>
+        <div class="labor-factor">Con prestaciones sociales: <strong>~$4.700.000/mes</strong>. Factor prestacional aprox. 1.47. Jornal diario: $145.000–$165.000.</div>
+      </div>
+      <div class="labor-card">
+        <div class="labor-role">Oficial de Construcción</div>
+        <div class="labor-tag">Mampostería / Acabados</div>
+        <div class="labor-salary">$2.300.000</div>
+        <div class="labor-period">Mensual base</div>
+        <div class="labor-factor">Con prestaciones sociales: <strong>~$3.380.000/mes</strong>. Factor prestacional 1.47. Jornal diario: $100.000–$120.000.</div>
+      </div>
+      <div class="labor-card">
+        <div class="labor-role">Ayudante de Obra</div>
+        <div class="labor-tag">Auxiliar general</div>
+        <div class="labor-salary">$1.750.905</div>
+        <div class="labor-period">Salario mínimo 2026</div>
+        <div class="labor-factor">Con prestaciones sociales: <strong>~$2.574.000/mes</strong>. Factor prestacional 1.47. Jornal diario: $73.000–$85.000.</div>
+      </div>
+      <div class="labor-card">
+        <div class="labor-role">Electricista Instalador</div>
+        <div class="labor-tag">Redes eléctricas</div>
+        <div class="labor-salary">$2.500.000</div>
+        <div class="labor-period">Mensual base</div>
+        <div class="labor-factor">Con prestaciones sociales: <strong>~$3.675.000/mes</strong>. Valor por punto eléctrico instalado: $140.000–$180.000.</div>
+      </div>
+      <div class="labor-card">
+        <div class="labor-role">Plomero / Fontanero</div>
+        <div class="labor-tag">Redes hidráulicas</div>
+        <div class="labor-salary">$2.400.000</div>
+        <div class="labor-period">Mensual base</div>
+        <div class="labor-factor">Con prestaciones sociales: <strong>~$3.528.000/mes</strong>. Valor por punto sanitario: $250.000–$320.000.</div>
+      </div>
+      <div class="labor-card">
+        <div class="labor-role">Ingeniero Residente</div>
+        <div class="labor-tag">Dirección técnica</div>
+        <div class="labor-salary">$5.500.000</div>
+        <div class="labor-period">Mensual base</div>
+        <div class="labor-factor">Con prestaciones sociales: <strong>~$8.085.000/mes</strong>. Para proyectos >500 m² se recomienda dedicación exclusiva.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AIU -->
+<div class="aiu-section" id="aiu">
+  <div class="aiu-inner">
+    <div class="section-header">
+      <div class="section-tag" style="color: var(--gold);">Gastos indirectos</div>
+      <h2>Sistema <em>AIU</em><br>Administración, Imprevistos y Utilidad</h2>
+      <p class="section-desc">El AIU se aplica sobre los costos directos de la obra. En Colombia representa típicamente entre el 25% y el 35% del presupuesto directo.</p>
+    </div>
+    <div class="aiu-grid">
+      <div>
+        <div class="aiu-breakdown">
+          <div class="aiu-item">
+            <div>
+              <div class="aiu-label">A — Administración</div>
+              <div style="font-size:0.72rem; color:rgba(255,255,255,0.3); margin-top:0.2rem;">Gastos de oficina, personal administrativo, seguros, pólizas</div>
+            </div>
+            <div class="aiu-pct">10–15%</div>
+            <div class="aiu-note">Sobre<br>costos directos</div>
+          </div>
+          <div class="aiu-item">
+            <div>
+              <div class="aiu-label">I — Imprevistos</div>
+              <div style="font-size:0.72rem; color:rgba(255,255,255,0.3); margin-top:0.2rem;">Contingencias, variación de precios, sobrecostos no previstos</div>
+            </div>
+            <div class="aiu-pct">5–10%</div>
+            <div class="aiu-note">Sobre<br>costos directos</div>
+          </div>
+          <div class="aiu-item">
+            <div>
+              <div class="aiu-label">U — Utilidad</div>
+              <div style="font-size:0.72rem; color:rgba(255,255,255,0.3); margin-top:0.2rem;">Ganancia del constructor o contratista</div>
+            </div>
+            <div class="aiu-pct">5–10%</div>
+            <div class="aiu-note">Sobre<br>costos directos</div>
+          </div>
+          <div class="aiu-item total">
+            <div><div class="aiu-label">Total AIU típico</div></div>
+            <div class="aiu-pct">25–35%</div>
+            <div class="aiu-note">Rango<br>mercado colombiano</div>
+          </div>
+        </div>
+      </div>
+      <div class="formula-box">
+        <div class="formula-title">Fórmula de precio de obra</div>
+        <div class="formula-eq">
+          <span>PV</span> = CD × (1 + <span>AIU</span>)
+        </div>
+        <div class="formula-vars">
+          <div class="formula-var"><strong>PV</strong> Precio de venta total al cliente</div>
+          <div class="formula-var"><strong>CD</strong> Costos directos: materiales + mano de obra + equipo</div>
+          <div class="formula-var"><strong>A</strong> Administración: nómina administrativa, seguros, oficina</div>
+          <div class="formula-var"><strong>I</strong> Imprevistos: reserva para eventos no previstos</div>
+          <div class="formula-var"><strong>U</strong> Utilidad: rentabilidad del constructor</div>
+          <div class="formula-var" style="margin-top:1rem; padding-top:1rem; border-top:1px solid rgba(184,149,74,0.15);">
+            <strong>Ejemplo:</strong> CD = $500M → PV = $500M × 1.30 = <span style="color:var(--gold-light)">$650M</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HONORARIOS -->
+<section id="honorarios" style="background: var(--cream);">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">Decreto 2090 de 1989 · SCA · CPNAA</div>
+      <h2>Honorarios<br><em>del arquitecto</em></h2>
+      <p class="section-desc">Los honorarios se calculan como porcentaje del Costo Base para Cobro de Tarifas (CBT-P) según el Decreto 2090/89 y lineamientos de la Sociedad Colombiana de Arquitectos.</p>
+    </div>
+    <div class="honorarios-grid">
+      <div class="hon-card">
+        <div class="hon-phase">Fase 01</div>
+        <div class="hon-name">Esquema Básico y Anteproyecto</div>
+        <div class="hon-pct">3 – 4%</div>
+        <div class="hon-basis">Del CBT estimado (CBT-E). Incluye estudio de necesidades, esquema de implantación y anteproyecto arquitectónico.</div>
+        <div class="hon-note">Pago en dos contados: 50% al inicio, 50% al entregar el anteproyecto aprobado.</div>
+      </div>
+      <div class="hon-card">
+        <div class="hon-phase">Fase 02</div>
+        <div class="hon-name">Proyecto Arquitectónico Ejecutivo</div>
+        <div class="hon-pct">6 – 8%</div>
+        <div class="hon-basis">Del CBT-P. Planos de construcción, detalles constructivos, especificaciones y presupuesto de referencia.</div>
+        <div class="hon-note">Se ajusta al CBT-P final. Incluye tramitación de licencia de construcción.</div>
+      </div>
+      <div class="hon-card">
+        <div class="hon-phase">Fase 03</div>
+        <div class="hon-name">Supervisión Arquitectónica</div>
+        <div class="hon-pct">3 – 5%</div>
+        <div class="hon-basis">Del CBT-R (real ejecutado). Dirección, control de calidad y acompañamiento durante la construcción.</div>
+        <div class="hon-note">Se cobra mensualmente proporcional al avance. Es recomendable contratar junto con el proyecto.</div>
+      </div>
+      <div class="hon-card">
+        <div class="hon-phase">Paquete completo</div>
+        <div class="hon-name">Diseño + Proyecto + Supervisión</div>
+        <div class="hon-pct">12 – 17%</div>
+        <div class="hon-basis">Del costo total de construcción. Desde $35M para viviendas hasta 200 m², según alcance y complejidad.</div>
+        <div class="hon-note">Para calcular el honorario exacto use la herramienta SIHA del CPNAA o la calculadora de la SCA.</div>
+      </div>
+    </div>
+    <p style="font-size:0.78rem; color:var(--stone); margin-top:1rem; padding-left:0.5rem;">⚠ Los honorarios de ingeniería (estructural, hidráulica, eléctrica) son adicionales y se contratan por separado. Los diseños de planos pueden costar entre $6.000 y $20.000 COP/m² en proyectos de complejidad estándar.</p>
+  </div>
+</section>
+
+<!-- CALCULADORA -->
+<section id="calculadora" class="calc-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">Herramienta de referencia</div>
+      <h2>Calculadora<br><em>de presupuesto estimado</em></h2>
+      <p class="section-desc">Estimación indicativa. Los valores reales dependen de especificaciones técnicas, topografía, ubicación y condiciones de mercado locales.</p>
+    </div>
+    <div class="calc-card">
+      <div class="calc-header">
+        <div>
+          <div class="calc-title">Estimador de Presupuesto de Obra</div>
+          <div class="calc-subtitle">Colombia 2026 · Precios de referencia</div>
+        </div>
+      </div>
+      <div class="calc-body">
+        <div class="calc-row">
+          <div class="calc-field">
+            <label class="calc-label">Área construida (m²)</label>
+            <input class="calc-input" type="number" id="area" value="120" min="1" placeholder="Ej: 120">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Tipo de construcción</label>
+            <select class="calc-select" id="tipo">
+              <option value="1800000">Básica / Económica</option>
+              <option value="2800000" selected>Estándar / Media</option>
+              <option value="4500000">Alta gama / Lujo</option>
+            </select>
+          </div>
+        </div>
+        <div class="calc-row">
+          <div class="calc-field">
+            <label class="calc-label">AIU aplicado (%)</label>
+            <input class="calc-input" type="number" id="aiu" value="30" min="0" max="50" placeholder="Ej: 30">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Honorarios arquitecto (%)</label>
+            <input class="calc-input" type="number" id="hon" value="12" min="0" max="25" placeholder="Ej: 12">
+          </div>
+        </div>
+        <div class="calc-row">
+          <div class="calc-field">
+            <label class="calc-label">Licencias y estudios (M COP)</label>
+            <input class="calc-input" type="number" id="licencias" value="8" min="0" placeholder="Ej: 8">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Imprevistos adicionales (%)</label>
+            <input class="calc-input" type="number" id="extras" value="5" min="0" max="20" placeholder="Ej: 5">
+          </div>
+        </div>
+        <button class="calc-btn" onclick="calcular()">Calcular presupuesto estimado →</button>
+      </div>
+      <div class="calc-results" id="resultados">
+        <div class="result-item">
+          <div class="result-label">Costos directos</div>
+          <div class="result-value" id="r-directos">$336.000.000</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Directos + AIU</div>
+          <div class="result-value" id="r-aiu">$436.800.000</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Honorarios arq.</div>
+          <div class="result-value" id="r-hon">$52.416.000</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Presupuesto total</div>
+          <div class="result-value total" id="r-total">$497.216.000</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SISTEMAS DE REFERENCIA -->
+<section id="referencias" style="background: var(--cream);">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">Sistemas y entidades de referencia</div>
+      <h2>Índices y organismos<br><em>para el cálculo de precios</em></h2>
+      <p class="section-desc">Colombia cuenta con varios sistemas oficiales y privados para actualizar y validar los presupuestos de construcción a lo largo del tiempo.</p>
+    </div>
+    <div class="refs-grid">
+      <div class="ref-card">
+        <div class="ref-icon">◈</div>
+        <div class="ref-name">ICOCED</div>
+        <div class="ref-org">DANE — Índice de Costos de la Construcción de Edificaciones</div>
+        <div class="ref-desc">Sustituyó al ICCV desde febrero 2022. Mide la variación mensual de precios en materiales, mano de obra y equipos para edificaciones residenciales y no residenciales.</div>
+        <ul class="ref-uses">
+          <li>Actualización de contratos de obra con cláusula de reajuste</li>
+          <li>Comparación de variación de costos entre ciudades</li>
+          <li>Análisis macroeconómico del sector construcción</li>
+          <li>Actualización de APU (Análisis de Precios Unitarios)</li>
+        </ul>
+      </div>
+      <div class="ref-card">
+        <div class="ref-icon">◉</div>
+        <div class="ref-name">Decreto 2090 / 89 + SIHA</div>
+        <div class="ref-org">SCA · CPNAA — Reglamento de Honorarios</div>
+        <div class="ref-desc">Marco legal de honorarios para arquitectos. El CPNAA ofrece la herramienta digital SIHA para calcular tarifas por tipo de proyecto, área y complejidad, según normativa vigente.</div>
+        <ul class="ref-uses">
+          <li>Cálculo de honorarios por fase (esquema, proyecto, supervisión)</li>
+          <li>Definición del CBT-P (costo base para cobro de tarifas)</li>
+          <li>Contratos entre arquitectos y entidades contratantes</li>
+          <li>Referencia para licitaciones públicas y privadas</li>
+        </ul>
+      </div>
+      <div class="ref-card">
+        <div class="ref-icon">◎</div>
+        <div class="ref-name">APU — Análisis de Precios Unitarios</div>
+        <div class="ref-org">Método estándar de presupuestación</div>
+        <div class="ref-desc">Metodología para calcular el costo de cada ítem de obra descomponiéndolo en materiales, mano de obra, equipo y AIU. Base para la elaboración de presupuestos detallados.</div>
+        <ul class="ref-uses">
+          <li>Presupuestación detallada por capítulos de obra</li>
+          <li>Licitaciones y contratación pública (SECOP)</li>
+          <li>Control de costos durante la ejecución</li>
+          <li>Soporte técnico ante variaciones contractuales</li>
+        </ul>
+      </div>
+      <div class="ref-card">
+        <div class="ref-icon">◇</div>
+        <div class="ref-name">Listas ICCU / Gobernaciones</div>
+        <div class="ref-org">Entidades territoriales — Precios oficiales</div>
+        <div class="ref-desc">Las gobernaciones publican listas de precios oficiales de construcción, urbanismo y vías para cada provincia. Incluyen precios con suministro, instalación y transporte por municipio.</div>
+        <ul class="ref-uses">
+          <li>Contratos de obra civil departamentales y municipales</li>
+          <li>Referencia de precios por zona geográfica específica</li>
+          <li>Obras de infraestructura vial e institucional</li>
+          <li>Auditoría y control fiscal de proyectos públicos</li>
+        </ul>
+      </div>
+      <div class="ref-card">
+        <div class="ref-icon">◆</div>
+        <div class="ref-name">SMMLV — Factor Prestacional</div>
+        <div class="ref-org">MinTrabajo Colombia · Salario Mínimo Legal</div>
+        <div class="ref-desc">El salario mínimo mensual legal vigente ($1.750.905 en 2026) es la base para calcular la mano de obra. El factor prestacional de 1.47 incluye todas las obligaciones laborales.</div>
+        <ul class="ref-uses">
+          <li>Cálculo de costos de mano de obra con prestaciones</li>
+          <li>Valor de jornales y contratos a destajo</li>
+          <li>Actualización anual de presupuestos de obra</li>
+          <li>Cumplimiento de obligaciones laborales en obra</li>
+        </ul>
+      </div>
+      <div class="ref-card">
+        <div class="ref-icon">○</div>
+        <div class="ref-name">Cámara Colombiana de la Construcción</div>
+        <div class="ref-org">CAMACOL — Gremio constructor</div>
+        <div class="ref-desc">Publica estadísticas del sector, costos de materiales básicos (cemento, acero, ladrillo) y tendencias del mercado. Sus informes son insumo para estimar variaciones en el mediano plazo.</div>
+        <ul class="ref-uses">
+          <li>Tendencias de precios de materiales estratégicos</li>
+          <li>Estadísticas de metros cuadrados licenciados</li>
+          <li>Informes sectoriales por ciudad y estrato</li>
+          <li>Guías técnicas de construcción sostenible</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TABLA ÍNDICES -->
+<section style="background: var(--white); padding: 4rem 2rem;">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">Variación anual de costos</div>
+      <h2>Índices de variación<br><em>por componente 2026</em></h2>
+    </div>
+    <table class="indices-table">
+      <thead>
+        <tr>
+          <th>Componente</th>
+          <th>Peso en obra (%)</th>
+          <th>Variación anual</th>
+          <th>Valor de referencia</th>
+          <th>Tendencia</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Mano de obra<span class="cat">Recurso humano</span></td>
+          <td>35–42%</td>
+          <td class="up">+23.0%</td>
+          <td>Por incremento SMMLV 2026</td>
+          <td>↑ Alta</td>
+        </tr>
+        <tr>
+          <td>Cemento gris<span class="cat">Materiales básicos</span></td>
+          <td>8–12%</td>
+          <td class="up">+6.8%</td>
+          <td>$38.500/bulto 50kg (aprox.)</td>
+          <td>↑ Moderada</td>
+        </tr>
+        <tr>
+          <td>Acero de refuerzo<span class="cat">Materiales estructurales</span></td>
+          <td>10–15%</td>
+          <td class="up">+4.2%</td>
+          <td>$6.200/kg (fy=420 MPa)</td>
+          <td>↑ Baja</td>
+        </tr>
+        <tr>
+          <td>Ladrillo y bloque<span class="cat">Mampostería</span></td>
+          <td>6–10%</td>
+          <td class="up">+5.5%</td>
+          <td>$1.850/und tolete recocido</td>
+          <td>↑ Moderada</td>
+        </tr>
+        <tr>
+          <td>Arena y gravilla<span class="cat">Agregados pétreos</span></td>
+          <td>4–7%</td>
+          <td class="up">+8.1%</td>
+          <td>$120.000/m³ arena de río</td>
+          <td>↑ Alta</td>
+        </tr>
+        <tr>
+          <td>Maderas y formaletas<span class="cat">Auxiliares</span></td>
+          <td>3–5%</td>
+          <td class="up">+7.3%</td>
+          <td>Variable según especie</td>
+          <td>↑ Moderada</td>
+        </tr>
+        <tr>
+          <td>Equipos y herramientas<span class="cat">Maquinaria</span></td>
+          <td>5–8%</td>
+          <td class="up">+3.5%</td>
+          <td>Tarifa de alquiler mensual</td>
+          <td>↑ Baja</td>
+        </tr>
+        <tr style="font-weight:500;">
+          <td>Costo total de construcción<span class="cat">Estimado ponderado</span></td>
+          <td>100%</td>
+          <td class="up">+12.5%</td>
+          <td>$2.800.000/m² (medio)</td>
+          <td>↑ Significativa</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.76rem; color:var(--stone); margin-top:1rem;">* Variaciones estimadas con base en ICOCED, SMMLV 2026 y fuentes gremiales. No reemplaza consulta a proveedores locales ni elaboración de APU.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <span class="logo">Arqui<span style="color:rgba(255,255,255,0.3);">Precio</span></span>
+      <p>Guía de referencia para precios de arquitectura y construcción en Colombia. Actualización 2026.</p>
+      <p style="margin-top:0.5rem;">Los valores presentados son de referencia y no sustituyen presupuestos técnicos elaborados por profesionales idóneos.</p>
+    </div>
+    <div>
+      <p style="font-weight:500; color:rgba(255,255,255,0.6); margin-bottom:0.5rem;">Fuentes de referencia</p>
+      <p>DANE — ICOCED · Gobernación de Cundinamarca (ICCU 2025) · Decreto 2090/89 · SCA / CPNAA · CAMACOL · MinTrabajo Colombia (SMMLV 2026)</p>
+      <p style="margin-top:1rem; color:rgba(255,255,255,0.25);">Precios en pesos colombianos (COP). No incluyen IVA salvo indicación contraria. Valores válidos para uso referencial; verificar con proveedores locales.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+function fmt(n) {
+  return '$' + Math.round(n).toLocaleString('es-CO');
+}
+function calcular() {
+  const area = parseFloat(document.getElementById('area').value) || 0;
+  const costoM2 = parseFloat(document.getElementById('tipo').value) || 0;
+  const aiuPct = parseFloat(document.getElementById('aiu').value) || 0;
+  const honPct = parseFloat(document.getElementById('hon').value) || 0;
+  const licencias = (parseFloat(document.getElementById('licencias').value) || 0) * 1e6;
+  const extrasPct = parseFloat(document.getElementById('extras').value) || 0;
+
+  const directos = area * costoM2;
+  const conAIU = directos * (1 + aiuPct / 100);
+  const honorarios = conAIU * (honPct / 100);
+  const extras = conAIU * (extrasPct / 100);
+  const total = conAIU + honorarios + licencias + extras;
+
+  document.getElementById('r-directos').textContent = fmt(directos);
+  document.getElementById('r-aiu').textContent = fmt(conAIU);
+  document.getElementById('r-hon').textContent = fmt(honorarios);
+  document.getElementById('r-total').textContent = fmt(total);
+}
+calcular();
+</script>
+</body>
+</html>

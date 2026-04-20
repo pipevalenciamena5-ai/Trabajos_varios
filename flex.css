@@ -1,0 +1,225 @@
+/* Reset global: elimina márgenes y paddings por defecto */
+* {
+    margin: 0;
+    padding: 0;
+    /* box-sizing: border-box incluye el padding y borde dentro del ancho total del elemento */
+    box-sizing: border-box;
+}
+
+body {
+    background: #e9e9e9;
+}
+
+/* --- Estilos del Contenedor Principal --- */
+.contenedor {
+    background: #ccc;
+    width: 90%;
+    max-width: 1000px;
+    margin: auto; /* Centra el contenedor horizontalmente */
+    
+    /* Flexbox propiedades: convierte al contenedor en flexible */
+    display: flex;
+    /* flex-direction: define la dirección de los hijos (en fila) */
+    flex-direction: row;
+    /* flex-wrap: permite que los elementos salten a la siguiente línea si no caben */
+    flex-wrap: wrap;
+}
+
+header {
+    background: #102437;
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    /* justify-content: separa el logo del menú enviándolos a los extremos */
+    justify-content: space-between;
+    align-items: center; /* Centra verticalmente los elementos */
+    flex-flow: row wrap; /* Atajo para direction y wrap */
+}
+
+/* Estilos para el Logo */
+header .logo {
+    font-size: 30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+header .logo img {
+    height: 80px;
+    width: auto;
+    vertical-align: middle;
+}
+
+header .logo a {
+    color: #fff;
+    text-decoration: none;
+    line-height: 80px;
+}
+
+/* --- Navegación --- */
+header nav {
+    width: 50%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+header nav a {
+    color: #ffffff;
+    text-align: center;
+    text-decoration: none;
+    padding: 10px;
+    font-family: cursive;
+    /* flex-grow: permite que los enlaces crezcan para ocupar el espacio disponible */
+    flex-grow: 1;
+}
+
+header nav a:hover {
+    background: #5e3ce7;
+}
+
+/* --- Sección Principal y Artículos --- */
+.main {
+    background: #fff;
+    padding: 20px;
+    /* flex: 1 (crecer) 1 (encoger) 70% (ancho base) */
+    flex: 1 1 70%;
+}
+
+.main article {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #000;
+}
+
+/* Quita la línea del último artículo */
+.main article:nth-last-child(1) {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+/* --- Barra Lateral (Aside) --- */
+aside {
+    background: #e67e22;
+    padding: 20px;
+    /* Ocupa el 30% del ancho */
+    flex: 1 1 30%;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+aside .widget {
+    background: #d35400;
+    height: 200px;
+    margin: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+}
+
+.imagen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.imagen img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+/* --- Pie de Página --- */
+footer {
+    background-color: #102437;
+    width: 100%;
+    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+footer .links {
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 12px;
+    font-family: cursive;
+}
+
+footer .links a {
+    flex-grow: 1;
+    color: #fff;
+    padding: 10px;
+    text-align: center;
+    text-decoration: none;
+}
+
+footer .links a:hover {
+    background: #5e3ce7;
+}
+
+footer .social {
+    background: #e67e22;
+}
+
+footer .social a {
+    color: #fff;
+    text-decoration: none;
+    padding: 10px;
+    display: inline-block;
+}
+
+/* --- Responsive Design (Media Queries) --- */
+
+/* Cuando la pantalla es menor a 800px */
+@media screen and (max-width: 800px) {
+    .contenedor {
+        flex-direction: column; /* Apila los elementos verticalmente */
+    }
+
+    header {
+        flex-direction: column;
+        padding: 0;
+    }
+
+    header .Logo {
+        margin: 20px 0;
+    }
+
+    header nav {
+        width: 100%;
+    }
+
+    aside {
+        flex-direction: row;
+        flex: 0;
+    }
+
+    aside .widget {
+        flex-grow: 1;
+        text-align: center;
+    }
+
+    .imagen img {
+        width: 50%;
+        height: 50%;
+    }
+}
+
+/* Cuando la pantalla es menor a 600px */
+@media screen and (max-width: 600px) {
+    aside {
+        flex-direction: column;
+    }
+
+    footer {
+        justify-content: space-around;
+    }
+}
